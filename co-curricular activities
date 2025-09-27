@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My School Activities</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: Arial, sans-serif; }
+    </style>
+</head>
+<body class="bg-blue-50 min-h-screen">
+    <!-- Simple Header -->
+    <div class="bg-white shadow-sm p-4">
+        <h1 class="text-3xl font-bold text-center text-blue-600">📚 My School Activities</h1>
+        <p class="text-center text-gray-600 mt-2">Hello, Student! 👋</p>
+    </div>
+
+    <div class="max-w-4xl mx-auto p-6">
+        <!-- My Activities Section -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">🎯 My Activities</h2>
+            
+            <div id="myActivities" class="space-y-3">
+                <div class="bg-blue-100 p-4 rounded-lg flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <span class="text-3xl">⚽</span>
+                        <span class="text-lg font-medium">Soccer Club</span>
+                    </div>
+                    <span class="text-sm text-gray-600">Joined</span>
+                </div>
+                
+                <div class="bg-green-100 p-4 rounded-lg flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <span class="text-3xl">🎨</span>
+                        <span class="text-lg font-medium">Art Club</span>
+                    </div>
+                    <span class="text-sm text-gray-600">Joined</span>
+                </div>
+            </div>
+            
+            <button onclick="showJoinSection()" class="w-full mt-4 bg-blue-500 text-white py-3 rounded-lg text-lg font-medium hover:bg-blue-600">
+                ➕ Join New Activity
+            </button>
+        </div>
+
+        <!-- Join New Activities Section (Hidden by default) -->
+        <div id="joinSection" class="bg-white rounded-lg shadow-md p-6 mb-6 hidden">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">🌟 Available Activities</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <button onclick="joinActivity('Chess Club', '♟')" class="bg-yellow-100 p-4 rounded-lg hover:bg-yellow-200 text-left">
+                    <div class="flex items-center space-x-3">
+                        <span class="text-3xl">♟</span>
+                        <span class="text-lg font-medium">Chess Club</span>
+                    </div>
+                </button>
+                
+                <button onclick="joinActivity('Music Band', '🎵')" class="bg-purple-100 p-4 rounded-lg hover:bg-purple-200 text-left">
+                    <div class="flex items-center space-x-3">
+                        <span class="text-3xl">🎵</span>
+                        <span class="text-lg font-medium">Music Band</span>
+                    </div>
+                </button>
+                
+                <button onclick="joinActivity('Drama Club', '🎭')" class="bg-pink-100 p-4 rounded-lg hover:bg-pink-200 text-left">
+                    <div class="flex items-center space-x-3">
+                        <span class="text-3xl">🎭</span>
+                        <span class="text-lg font-medium">Drama Club</span>
+                    </div>
+                </button>
+                
+                <button onclick="joinActivity('Science Club', '🔬')" class="bg-red-100 p-4 rounded-lg hover:bg-red-200 text-left">
+                    <div class="flex items-center space-x-3">
+                        <span class="text-3xl">🔬</span>
+                        <span class="text-lg font-medium">Science Club</span>
+                    </div>
+                </button>
+            </div>
+            
+            <button onclick="hideJoinSection()" class="w-full mt-4 bg-gray-400 text-white py-2 rounded-lg hover:bg-gray-500">
+                Cancel
+            </button>
+        </div>
+
+        <!-- Upcoming Events Section -->
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">📅 This Week's Events</h2>
+            
+            <div class="space-y-3">
+                <div class="bg-orange-100 p-4 rounded-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-medium">⚽ Soccer Practice</h3>
+                            <p class="text-gray-600">Tomorrow at 3:30 PM</p>
+                        </div>
+                        <button onclick="registerEvent('Soccer Practice')" class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600">
+                            I'm Going!
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-green-100 p-4 rounded-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-medium">🎨 Art Workshop</h3>
+                            <p class="text-gray-600">Friday at 2:00 PM</p>
+                        </div>
+                        <button onclick="registerEvent('Art Workshop')" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600">
+                            I'm Going!
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-blue-100 p-4 rounded-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-medium">🏆 School Assembly</h3>
+                            <p class="text-gray-600">Monday at 9:00 AM</p>
+                        </div>
+                        <button onclick="registerEvent('School Assembly')" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
+                            I'm Going!
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div id="message" class="fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg hidden">
+        <span id="messageText">Great job!</span>
+    </div>
+
+    <script>
+        // Show the join activities section
+        function showJoinSection() {
+            document.getElementById('joinSection').classList.remove('hidden');
+        }
+
+        // Hide the join activities section
+        function hideJoinSection() {
+            document.getElementById('joinSection').classList.add('hidden');
+        }
+
+        // Join a new activity
+        function joinActivity(activityName, emoji) {
+            // Add the new activity to the list
+            const myActivities = document.getElementById('myActivities');
+            const colors = ['blue', 'green', 'yellow', 'purple', 'pink', 'red'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            const newActivity = document.createElement('div');
+            newActivity.className = bg-${randomColor}-100 p-4 rounded-lg flex items-center justify-between;
+            newActivity.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <span class="text-3xl">${emoji}</span>
+                    <span class="text-lg font-medium">${activityName}</span>
+                </div>
+                <span class="text-sm text-gray-600">Just Joined!</span>
+            `;
+            
+            myActivities.appendChild(newActivity);
+            
+            // Hide the join section
+            hideJoinSection();
+            
+            // Show success message
+            showMessage(🎉 You joined ${activityName}!);
+        }
+
+        // Register for an event
+        function registerEvent(eventName) {
+            showMessage(✅ Registered for ${eventName}!);
+        }
+
+        // Show success message
+        function showMessage(text) {
+            const message = document.getElementById('message');
+            const messageText = document.getElementById('messageText');
+            
+            messageText.textContent = text;
+            message.classList.remove('hidden');
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                message.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'983ab42120774001',t:'MTc1ODYzNzQ0NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
